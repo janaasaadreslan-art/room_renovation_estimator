@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:room_renovation_estimator/models/room_data.dart';
+
 import 'my_text_field.dart';
 import 'my_button.dart';
 
@@ -36,9 +37,21 @@ class _PaintTabState extends State<PaintTab> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        MyTextField(hint: 'Coverage (m²/L)', controller: _coverageCtrl),
+        MyTextField(
+          hint: 'Coverage (m²/L)',
+          controller: _coverageCtrl,
+          onChanged: (val) {
+            widget.data.coverage = double.tryParse(val) ?? widget.data.coverage;
+          },
+        ),
         const SizedBox(height: 20),
-        MyTextField(hint: 'Price per liter (\$)', controller: _priceCtrl),
+        MyTextField(
+          hint: 'Price per liter (\$)',
+          controller: _priceCtrl,
+          onChanged: (val) {
+            widget.data.pricePerLiter = double.tryParse(val) ?? widget.data.pricePerLiter;
+          },
+        ),
         const SizedBox(height: 20),
 
         Container(

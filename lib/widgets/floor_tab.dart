@@ -56,7 +56,13 @@ class _FloorTabState extends State<FloorTab> {
           ],
         ),
         const SizedBox(height: 20),
-        MyTextField(hint: 'Price per tile (\$)', controller: _tilePriceCtrl),
+        MyTextField(
+          hint: 'Price per tile (\$)',
+          controller: _tilePriceCtrl,
+          onChanged: (val) {
+            widget.data.pricePerTile = double.tryParse(val) ?? widget.data.pricePerTile;
+          },
+        ),
         const SizedBox(height: 20),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -110,7 +116,13 @@ class _FloorTabState extends State<FloorTab> {
           ],
         ),
         const SizedBox(height: 20),
-        MyTextField(hint: 'Price per roll (\$)', controller: _rollPriceCtrl),
+        MyTextField(
+          hint: 'Price per roll (\$)',
+          controller: _rollPriceCtrl,
+          onChanged: (val) {
+            widget.data.pricePerRoll = double.tryParse(val) ?? widget.data.pricePerRoll;
+          },
+        ),
         const SizedBox(height: 12),
 
         MyButton(

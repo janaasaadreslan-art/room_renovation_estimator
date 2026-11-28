@@ -43,11 +43,29 @@ class _RoomTabState extends State<RoomTab> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        MyTextField(hint: 'Length (m)', controller: _lengthCtrl),
+        MyTextField(
+          hint: 'Length (m)',
+          controller: _lengthCtrl,
+          onChanged: (val) {
+            widget.data.length = double.tryParse(val) ?? widget.data.length;
+          },
+        ),
         const SizedBox(height: 20),
-        MyTextField(hint: 'Width (m)', controller: _widthCtrl),
+        MyTextField(
+          hint: 'Width (m)',
+          controller: _widthCtrl,
+          onChanged: (val) {
+            widget.data.width = double.tryParse(val) ?? widget.data.width;
+          },
+        ),
         const SizedBox(height: 20),
-        MyTextField(hint: 'Height (m)', controller: _heightCtrl),
+        MyTextField(
+          hint: 'Height (m)',
+          controller: _heightCtrl,
+          onChanged: (val) {
+            widget.data.height = double.tryParse(val) ?? widget.data.height;
+          },
+        ),
         const SizedBox(height: 20),
 
         //doors
