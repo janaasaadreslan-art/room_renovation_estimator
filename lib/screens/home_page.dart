@@ -13,7 +13,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final RoomData data = RoomData();
+  RoomData data = RoomData();
 
   @override
   Widget build(BuildContext context) {
@@ -46,10 +46,18 @@ class _HomePageState extends State<HomePage> {
 
         body: TabBarView(
           children: [
-            RoomTab(data: data),
-            PaintTab(data: data),
-            FloorTab(data: data),
-            SummaryTab(data: data),
+            //key ID card for widget ,return values to default after reset
+            RoomTab(key: ObjectKey(data), data: data),
+            PaintTab(key: ObjectKey(data), data: data),
+            FloorTab(key: ObjectKey(data), data: data),
+            SummaryTab(
+              data: data,
+              onReset: () {
+                setState(() {
+                  data = RoomData();
+                });
+              },
+            ),
           ],
         ),
       ),

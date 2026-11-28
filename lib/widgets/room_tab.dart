@@ -144,6 +144,7 @@ class _RoomTabState extends State<RoomTab> {
         MyButton(
           text: 'Next',
           onPressed: () {
+            FocusScope.of(context).unfocus();
             try {
               widget.data.length = double.parse(_lengthCtrl.text);
               widget.data.width = double.parse(_widthCtrl.text);

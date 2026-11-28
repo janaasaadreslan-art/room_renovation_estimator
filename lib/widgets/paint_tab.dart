@@ -90,6 +90,7 @@ class _PaintTabState extends State<PaintTab> {
         MyButton(
           text: 'Next',
           onPressed: () {
+            FocusScope.of(context).unfocus();
             try {
               widget.data.coverage = double.parse(_coverageCtrl.text);
               widget.data.pricePerLiter = double.parse(_priceCtrl.text);

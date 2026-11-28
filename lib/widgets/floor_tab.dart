@@ -116,6 +116,7 @@ class _FloorTabState extends State<FloorTab> {
         MyButton(
           text: 'Calculate',
           onPressed: () {
+            FocusScope.of(context).unfocus();
             try {
               widget.data.pricePerTile = double.parse(_tilePriceCtrl.text);
               widget.data.pricePerRoll = double.parse(_rollPriceCtrl.text);

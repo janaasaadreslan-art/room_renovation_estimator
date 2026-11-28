@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:room_renovation_estimator/models/room_data.dart';
 import 'package:room_renovation_estimator/logic/estimator.dart';
 
+import 'my_button.dart';
 import 'result_card.dart';
 
 class SummaryTab extends StatelessWidget {
   //it only shows result
   final RoomData data;
+  final VoidCallback onReset;
 
-  const SummaryTab({required this.data, super.key});
+  const SummaryTab({required this.onReset, required this.data, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +83,14 @@ class SummaryTab extends StatelessWidget {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: 20),
+        MyButton(
+          text: 'Reset',
+          onPressed: () {
+            onReset();
+            DefaultTabController.of(context).animateTo(0);
+          },
         ),
       ],
     );
