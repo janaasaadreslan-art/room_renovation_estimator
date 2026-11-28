@@ -47,7 +47,10 @@ class _RoomTabState extends State<RoomTab> {
           hint: 'Length (m)',
           controller: _lengthCtrl,
           onChanged: (val) {
-            widget.data.length = double.tryParse(val) ?? widget.data.length;
+            final number = double.tryParse(val);
+            if (number != null && number > 0) {
+              widget.data.length = number;
+            }
           },
         ),
         const SizedBox(height: 20),
@@ -55,7 +58,10 @@ class _RoomTabState extends State<RoomTab> {
           hint: 'Width (m)',
           controller: _widthCtrl,
           onChanged: (val) {
-            widget.data.width = double.tryParse(val) ?? widget.data.width;
+            final number = double.tryParse(val);
+            if (number != null && number > 0) {
+              widget.data.width = number;
+            }
           },
         ),
         const SizedBox(height: 20),
@@ -63,7 +69,10 @@ class _RoomTabState extends State<RoomTab> {
           hint: 'Height (m)',
           controller: _heightCtrl,
           onChanged: (val) {
-            widget.data.height = double.tryParse(val) ?? widget.data.height;
+            final number = double.tryParse(val);
+            if (number != null && number > 0) {
+              widget.data.height = number;
+            }
           },
         ),
         const SizedBox(height: 20),
@@ -164,14 +173,20 @@ class _RoomTabState extends State<RoomTab> {
           onPressed: () {
             FocusScope.of(context).unfocus();
             try {
-              widget.data.length = double.parse(_lengthCtrl.text);
-              widget.data.width = double.parse(_widthCtrl.text);
-              widget.data.height = double.parse(_heightCtrl.text);
+              final length = double.parse(_lengthCtrl.text);
+              final width = double.parse(_widthCtrl.text);
+              final height = double.parse(_heightCtrl.text);
+              if (length <= 0 || width <= 0 || height <= 0) {
+                throw Exception('Must be greater than 0');
+              }
+              widget.data.length = length;
+              widget.data.width = width;
+              widget.data.height = height;
               DefaultTabController.of(context).animateTo(1);
             } catch (e) {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Please fill all fields with numbers'),
+                  content: Text('Please enter numbers greater than 0'),
                 ),
               );
             }

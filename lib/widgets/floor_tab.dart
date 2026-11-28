@@ -60,7 +60,10 @@ class _FloorTabState extends State<FloorTab> {
           hint: 'Price per tile (\$)',
           controller: _tilePriceCtrl,
           onChanged: (val) {
-            widget.data.pricePerTile = double.tryParse(val) ?? widget.data.pricePerTile;
+            final number = double.tryParse(val);
+            if (number != null && number > 0) {
+              widget.data.pricePerTile = number;
+            }
           },
         ),
         const SizedBox(height: 20),
@@ -120,7 +123,10 @@ class _FloorTabState extends State<FloorTab> {
           hint: 'Price per roll (\$)',
           controller: _rollPriceCtrl,
           onChanged: (val) {
-            widget.data.pricePerRoll = double.tryParse(val) ?? widget.data.pricePerRoll;
+            final number = double.tryParse(val);
+            if (number != null && number > 0) {
+              widget.data.pricePerRoll = number;
+            }
           },
         ),
         const SizedBox(height: 12),
@@ -130,13 +136,18 @@ class _FloorTabState extends State<FloorTab> {
           onPressed: () {
             FocusScope.of(context).unfocus();
             try {
-              widget.data.pricePerTile = double.parse(_tilePriceCtrl.text);
-              widget.data.pricePerRoll = double.parse(_rollPriceCtrl.text);
+              final tilePrice = double.parse(_tilePriceCtrl.text);
+              final rollPrice = double.parse(_rollPriceCtrl.text);
+              if (tilePrice <= 0 || rollPrice <= 0) {
+                throw Exception('Must be greater than 0');
+              }
+              widget.data.pricePerTile = tilePrice;
+              widget.data.pricePerRoll = rollPrice;
               DefaultTabController.of(context).animateTo(3);
             } catch (e) {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Please fill all fields with numbers'),
+                  content: Text('Please enter numbers greater than 0'),
                 ),
               );
             }

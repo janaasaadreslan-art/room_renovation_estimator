@@ -41,7 +41,10 @@ class _PaintTabState extends State<PaintTab> {
           hint: 'Coverage (m²/L)',
           controller: _coverageCtrl,
           onChanged: (val) {
-            widget.data.coverage = double.tryParse(val) ?? widget.data.coverage;
+            final number = double.tryParse(val);
+            if (number != null && number > 0) {
+              widget.data.coverage = number;
+            }
           },
         ),
         const SizedBox(height: 20),
@@ -49,8 +52,10 @@ class _PaintTabState extends State<PaintTab> {
           hint: 'Price per liter (\$)',
           controller: _priceCtrl,
           onChanged: (val) {
-            widget.data.pricePerLiter =
-                double.tryParse(val) ?? widget.data.pricePerLiter;
+            final number = double.tryParse(val);
+            if (number != null && number > 0) {
+              widget.data.pricePerLiter = number;
+            }
           },
         ),
         const SizedBox(height: 20),
@@ -63,7 +68,8 @@ class _PaintTabState extends State<PaintTab> {
           ),
           child: RadioGroup<int>(
             groupValue: widget.data.coats,
-            onChanged: (val) {// onChanged can send null ,so i only save a real value
+            onChanged: (val) {
+              // onChanged can send null ,so i only save a real value
               //val = value of the tapped Radio (can be null)
               if (val != null) {
                 setState(() {
@@ -108,13 +114,18 @@ class _PaintTabState extends State<PaintTab> {
           onPressed: () {
             FocusScope.of(context).unfocus();
             try {
-              widget.data.coverage = double.parse(_coverageCtrl.text);
-              widget.data.pricePerLiter = double.parse(_priceCtrl.text);
+              final coverage = double.parse(_coverageCtrl.text);
+              final price = double.parse(_priceCtrl.text);
+              if (coverage <= 0 || price <= 0) {
+                throw Exception('Must be greater than 0');
+              }
+              widget.data.coverage = coverage;
+              widget.data.pricePerLiter = price;
               DefaultTabController.of(context).animateTo(2);
             } catch (e) {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Please fill all fields with numbers'),
+                  content: Text('Please enter numbers greater than 0'),
                 ),
               );
             }
