@@ -6,7 +6,14 @@ import 'package:room_renovation_estimator/widgets/floor_tab.dart';
 import 'package:room_renovation_estimator/widgets/summary_tab.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final bool isDark;
+  final VoidCallback onToggleTheme;
+
+  const HomePage({
+    required this.isDark,
+    required this.onToggleTheme,
+    super.key,
+  });
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -22,17 +29,28 @@ class _HomePageState extends State<HomePage> {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Renovate'),
-          foregroundColor: Colors.white, //renovate word color
+          foregroundColor: Colors.white,
           backgroundColor: const Color(0xFFB85042),
-
+          actions: [
+            IconButton(
+              icon: Icon(widget.isDark ? Icons.light_mode : Icons.dark_mode),
+              onPressed: widget.onToggleTheme,
+            ),
+          ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(72),
             child: ColoredBox(
               color: Theme.of(context).colorScheme.primaryContainer,
               child: TabBar(
-                labelColor: const Color(0xFFB85042), //rust red
-                unselectedLabelColor: Colors.grey,
-                indicatorColor: const Color(0xFFB85042), //rust red
+                labelColor: widget.isDark
+                    ? Theme.of(context).colorScheme.onPrimaryContainer
+                    : const Color(0xFFB85042), //rust red
+                unselectedLabelColor: Theme.of(context)
+                    .colorScheme
+                    .onSurfaceVariant,
+                indicatorColor: widget.isDark
+                    ? Theme.of(context).colorScheme.onPrimaryContainer
+                    : const Color(0xFFB85042), //rust red
                 tabs: [
                   const Tab(text: 'Room', icon: Icon(Icons.straighten)),
                   const Tab(text: 'Paint', icon: Icon(Icons.format_paint)),

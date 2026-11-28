@@ -63,7 +63,7 @@ class _PaintTabState extends State<PaintTab> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
-            color: Colors.grey.shade200,
+            color: Theme.of(context).colorScheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(8),
           ),
           child: RadioGroup<int>(
@@ -92,17 +92,17 @@ class _PaintTabState extends State<PaintTab> {
                 Radio(value: 1, activeColor: const Color(0xFFB85042)),
                 const Text(
                   '1',
-                  style: TextStyle(fontSize: 20, color: Colors.black),
+                  style: TextStyle(fontSize: 20),
                 ),
                 Radio(value: 2, activeColor: const Color(0xFFB85042)),
                 const Text(
                   '2',
-                  style: TextStyle(fontSize: 20, color: Colors.black),
+                  style: TextStyle(fontSize: 20),
                 ),
                 Radio(value: 3, activeColor: const Color(0xFFB85042)),
                 const Text(
                   '3',
-                  style: TextStyle(fontSize: 20, color: Colors.black),
+                  style: TextStyle(fontSize: 20),
                 ),
               ],
             ),

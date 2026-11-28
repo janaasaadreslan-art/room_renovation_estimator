@@ -16,7 +16,10 @@ class SummaryTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final est = Estimator(data);
     const paintColor = Color(0xFF2A9D8F); // Teal
-    const tileColor = Color(0xFF264653); // Deep Navy
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tileColor = isDark
+        ? const Color(0xFF8FB8CC)
+        : const Color(0xFF264653);
     const wallpaperColor = Color(0xFFE76F51); // Terracotta
     return ListView(
       padding: const EdgeInsets.all(16),
