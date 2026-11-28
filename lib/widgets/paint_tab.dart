@@ -49,7 +49,8 @@ class _PaintTabState extends State<PaintTab> {
           hint: 'Price per liter (\$)',
           controller: _priceCtrl,
           onChanged: (val) {
-            widget.data.pricePerLiter = double.tryParse(val) ?? widget.data.pricePerLiter;
+            widget.data.pricePerLiter =
+                double.tryParse(val) ?? widget.data.pricePerLiter;
           },
         ),
         const SizedBox(height: 20),
@@ -62,12 +63,14 @@ class _PaintTabState extends State<PaintTab> {
           ),
           child: RadioGroup<int>(
             groupValue: widget.data.coats,
-            onChanged: (val) {
-              //val = value of the tapped Radio.
-              setState(() {
-                //redraw the screen so dot move
-                widget.data.coats = val as int; //whole nb
-              });
+            onChanged: (val) {// onChanged can send null ,so i only save a real value
+              //val = value of the tapped Radio (can be null)
+              if (val != null) {
+                setState(() {
+                  //redraw the screen so dot move
+                  widget.data.coats = val;
+                });
+              }
             },
             child: Row(
               children: <Widget>[
