@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:room_renovation_estimator/models/room_data.dart';
 import 'package:room_renovation_estimator/logic/estimator.dart';
 
-import 'my_button.dart';
 import 'result_card.dart';
 
 class SummaryTab extends StatelessWidget {
@@ -88,12 +87,20 @@ class SummaryTab extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        MyButton(
-          text: 'Reset',
+        OutlinedButton(
           onPressed: () {
             onReset();
             DefaultTabController.of(context).animateTo(0);
           },
+          style: OutlinedButton.styleFrom(
+            foregroundColor: const Color(0xFFB85042), //text color
+            side: const BorderSide(color: Color(0xFFB85042), width: 2), //border
+            minimumSize: const Size.fromHeight(50),
+          ),
+          child: const Text(
+            'Reset',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
         ),
       ],
     );
