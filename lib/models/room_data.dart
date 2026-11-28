@@ -11,6 +11,7 @@ class RoomData {
   double coverage = 10; //m^2 per liter
   double pricePerLiter = 8;
   int coats = 2;
+  String paintColorName = 'White'; //key in paintColors
 
   //floor
   double tileSizeCm = 60;

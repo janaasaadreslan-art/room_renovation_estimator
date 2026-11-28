@@ -7,12 +7,14 @@ class ResultCard extends StatelessWidget {
 
   final String cost;
   final Color color;
+  final Color? swatch; //optional little color dot after the title
 
   const ResultCard({
     required this.title,
     required this.detail,
     required this.cost,
     required this.color,
+    this.swatch,
     super.key,
   });
 
@@ -34,6 +36,19 @@ class ResultCard extends StatelessWidget {
               color: color,
             ),
           ),
+          //only draw the dot when a swatch color was given
+          if (swatch != null) ...[
+            const SizedBox(width: 8),
+            Container(
+              width: 16,
+              height: 16,
+              decoration: BoxDecoration(
+                color: swatch,
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.black26),
+              ),
+            ),
+          ],
           const Spacer(),
           Text(
             detail,

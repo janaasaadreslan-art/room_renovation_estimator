@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:room_renovation_estimator/models/room_data.dart';
 import 'package:room_renovation_estimator/logic/estimator.dart';
+import 'package:room_renovation_estimator/models/paint_colors.dart';
 
 import 'result_card.dart';
 
@@ -28,6 +29,7 @@ class SummaryTab extends StatelessWidget {
           detail: '${est.liters()} L',
           cost: '\$${est.paintCost().toStringAsFixed(2)}',
           color: paintColor,
+          swatch: paintColors[data.paintColorName], //color picked in Paint tab
         ),
         const SizedBox(height: 12),
         ResultCard(

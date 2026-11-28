@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:room_renovation_estimator/models/room_data.dart';
+import 'package:room_renovation_estimator/models/paint_colors.dart';
 
 import 'my_text_field.dart';
 import 'my_button.dart';
@@ -106,6 +107,69 @@ class _PaintTabState extends State<PaintTab> {
                 ),
               ],
             ),
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        //paint color: tap a dot to pick it
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Color: ${widget.data.paintColorName}',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFFB85042),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8, //space between dots
+                runSpacing: 8, //space between lines if they wrap
+                children: paintColors.entries.map((entry) {
+                  final isSelected = entry.key == widget.data.paintColorName;
+                  return Tooltip(
+                    message: entry.key,
+                    child: GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          widget.data.paintColorName = entry.key;
+                        });
+                      },
+                      child: Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          color: entry.value,
+                          shape: BoxShape.circle,
+                          //rust ring on the picked color, thin grey edge on the rest
+                          border: Border.all(
+                            color: isSelected
+                                ? const Color(0xFFB85042)
+                                : Colors.black26,
+                            width: isSelected ? 3 : 1,
+                          ),
+                        ),
+                        child: isSelected
+                            ? const Icon(
+                                Icons.check,
+                                size: 18,
+                                color: Colors.black54,
+                              )
+                            : null,
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 12),
