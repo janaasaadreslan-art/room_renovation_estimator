@@ -2,6 +2,15 @@
 
 A Flutter app that estimates how much paint, floor tiles and wallpaper a room needs and what it will cost. Enter the room size, pick your materials, and the Summary tab shows the amounts, a cost breakdown and the grand total.
 
+## Team
+
+CSCI410 Mobile Application Development · Lebanese International University (LIU) · Fall 2026
+
+| Member | Role | Main parts |
+|---|---|---|
+| **Jana Reslan** | UI lead | App and theme (`main.dart`), tabs and top bar (`home_page.dart`), Room and Paint tabs, `RoomData` model, reusable `MyTextField` and `MyButton`, design and dark mode |
+| **Nour Al Saify** | Logic lead | Calculations (`estimator.dart`), Floor tab, Summary tab, `ResultCard` |
+
 ## Screenshots
 
 | Room | Paint | Floor |
